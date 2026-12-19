@@ -1,0 +1,11 @@
+# Echte Konfiguration / Secrets
+config/*.env
+!config/*.example
+*.env
+# Laufzeitdaten
+*.csv
+!docs/*.csv
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

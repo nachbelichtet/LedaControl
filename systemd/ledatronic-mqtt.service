@@ -1,0 +1,19 @@
+[Unit]
+Description=LEDA Ledatronic CAN -> MQTT (nur lesend)
+After=ledatronic-can0.service network-online.target
+Wants=network-online.target
+Wants=ledatronic-can0.service
+
+[Service]
+EnvironmentFile=/etc/ledatronic/ledatronic.env
+ExecStart=/usr/bin/python3 /opt/ledatronic/ledatronic_mqtt.py
+Restart=always
+RestartSec=5
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

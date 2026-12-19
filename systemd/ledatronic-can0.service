@@ -1,0 +1,16 @@
+[Unit]
+Description=can0 fuer LEDA Ledatronic (125 kbit/s, listen-only)
+# Startet/stoppt automatisch mit dem USB-Adapter (Hotplug)
+BindsTo=sys-subsystem-net-devices-can0.device
+After=sys-subsystem-net-devices-can0.device
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/ip link set can0 down
+ExecStart=/usr/sbin/ip link set can0 type can bitrate 125000 listen-only on
+ExecStart=/usr/sbin/ip link set can0 up
+ExecStop=/usr/sbin/ip link set can0 down
+
+[Install]
+WantedBy=sys-subsystem-net-devices-can0.device multi-user.target
